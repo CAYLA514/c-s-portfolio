@@ -1,0 +1,380 @@
+/* =====================================================================
+   板块页 · 五套差异化场景（宣传设计 / AI / 摄影 / 短视频 / 自我评价）
+   ===================================================================== */
+
+.scene{
+  min-height:100svh;padding:calc(58px + 2.4vh) var(--pad) 0;
+  display:flex;flex-direction:column;
+}
+.scene__head{
+  display:flex;align-items:flex-end;justify-content:space-between;gap:3vw;
+  border-bottom:1px solid var(--line);padding-bottom:clamp(12px,1.6vh,20px);
+}
+.scene__idx{
+  font-family:var(--geo);font-size:10px;letter-spacing:.34em;text-transform:uppercase;color:var(--muted);
+}
+.scene__title{
+  margin:.34em 0 0;font-family:var(--serif);font-weight:400;
+  font-size:clamp(30px,4.2vw,60px);line-height:.94;letter-spacing:-.01em;
+}
+.scene__title em{
+  display:block;font-style:normal;font-family:var(--sans);
+  font-size:clamp(11px,1.05vw,14px);letter-spacing:.22em;margin-top:.9em;color:var(--ink-2);
+}
+.scene__lede{
+  max-width:46ch;font-size:13px;line-height:2;color:var(--ink-2);margin:0;
+}
+.scene__hint{
+  font-family:var(--geo);font-size:9.5px;letter-spacing:.3em;text-transform:uppercase;color:var(--muted);
+  display:flex;gap:18px;align-items:center;
+}
+.scene__hint i{display:inline-block;width:26px;height:1px;background:var(--line);}
+
+/* ---------- 灯箱 ---------- */
+.lb{
+  position:fixed;inset:0;z-index:9400;display:grid;place-items:center;
+  background:rgba(243,242,239,.965);
+  opacity:0;pointer-events:none;transition:opacity .45s var(--ease);
+}
+.lb.is-on{opacity:1;pointer-events:auto;}
+.lb__inner{max-width:min(92vw,1100px);max-height:min(84svh,calc(100svh - 150px));display:flex;flex-direction:column;align-items:center;gap:14px;transform:scale(.985);transition:transform .5s var(--ease);}
+.lb.is-on .lb__inner{transform:none;}
+.lb img{max-width:100%;max-height:min(72svh,calc(100svh - 190px));display:block;box-shadow:0 30px 70px -40px rgba(22,22,21,.6);}
+.lb__cap{font-family:var(--geo);font-size:10px;letter-spacing:.26em;text-transform:uppercase;color:var(--muted);}
+.lb__x{
+  position:absolute;left:50%;bottom:clamp(16px,3.4vh,34px);transform:translateX(-50%);
+  display:inline-flex;align-items:center;gap:9px;
+  border:1px solid var(--line);background:var(--paper);padding:11px 22px;border-radius:999px;
+  cursor:pointer;color:var(--ink);
+  font-family:var(--geo);font-size:10px;letter-spacing:.22em;text-transform:uppercase;
+  transition:.3s;
+}
+.lb__x b{font-weight:400;opacity:.55;}
+.lb__x span{font-size:12px;letter-spacing:0;opacity:.7;}
+.lb__x:hover{background:var(--ink);color:var(--paper);border-color:var(--ink);}
+.lb__x:hover b,.lb__x:hover span{opacity:.8;}
+.lb__nav{
+  position:absolute;top:50%;transform:translateY(-50%);
+  width:56px;height:56px;border-radius:50%;display:grid;place-items:center;
+  border:1px solid transparent;background:rgba(22,22,21,.88);color:#f3f2ef;
+  cursor:pointer;transition:.3s;box-shadow:0 16px 34px -20px rgba(22,22,21,.7);
+}
+.lb__nav--prev{left:clamp(8px,2.2vw,38px);}
+.lb__nav--next{right:clamp(8px,2.2vw,38px);}
+.lb__nav i{display:block;width:10px;height:10px;border-top:1px solid currentColor;border-right:1px solid currentColor;}
+.lb__nav--prev i{transform:rotate(-135deg);margin-left:4px;}
+.lb__nav--next i{transform:rotate(45deg);margin-right:4px;}
+.lb__nav:hover{background:var(--paper);color:var(--ink);border-color:var(--line);}
+.lb__nav:active{transform:translateY(-50%) scale(.94);}
+
+/* ---------- 页脚条 ---------- */
+.scene__foot{
+  margin-top:auto;border-top:1px solid var(--line);
+  display:flex;align-items:center;justify-content:space-between;gap:20px;
+  padding:clamp(12px,1.8vh,20px) 0 clamp(13px,1.9vh,22px);
+  font-family:var(--geo);font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:var(--muted);
+}
+.scene__foot a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--line);padding-bottom:3px;transition:.3s;}
+.scene__foot a:hover{border-color:var(--ink);}
+
+/* =====================================================================
+   01 · 宣传设计 —— 立式档案架（手风琴）
+   ===================================================================== */
+.acc{
+  flex:1;display:flex;gap:6px;align-items:stretch;
+  margin:clamp(18px,2.6vh,30px) 0 clamp(18px,2.4vh,26px);
+  min-height:clamp(320px,54vh,620px);
+}
+.acc__col{
+  position:relative;flex:1 1 0;min-width:0;overflow:hidden;
+  background:linear-gradient(180deg,#efeeea,#e7e6e1);
+  border:1px solid var(--line-soft);cursor:pointer;
+  transition:flex-grow .72s var(--ease),background .5s ease;
+}
+.acc.is-open .acc__col{flex-grow:1;}
+.acc__col:hover,.acc__col:focus-visible{flex-grow:3.4;background:#f4f3f0;outline:none;}
+.acc__v{
+  position:absolute;left:50%;top:22px;transform:translateX(-50%) rotate(180deg);
+  writing-mode:vertical-rl;font-family:var(--geo);font-size:10px;letter-spacing:.3em;
+  text-transform:uppercase;color:var(--muted);white-space:nowrap;transition:color .4s;
+}
+.acc__col:hover .acc__v{color:var(--ink);}
+.acc__n{
+  position:absolute;left:50%;bottom:18px;transform:translateX(-50%);
+  font-family:var(--serif);font-size:18px;color:var(--muted);
+}
+.acc__art{
+  position:absolute;inset:0;display:grid;place-items:center;padding:26px 18px 40px;
+  opacity:0;transform:translateX(18%);transition:opacity .6s ease .1s,transform .8s var(--ease) .05s;
+}
+.acc__col:hover .acc__art,.acc__col:focus-visible .acc__art{opacity:1;transform:none;}
+.acc__art img{
+  max-width:100%;max-height:100%;width:auto;height:auto;display:block;
+  box-shadow:0 26px 46px -28px rgba(22,22,21,.55);
+}
+.acc__empty{
+  position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(180deg);
+  writing-mode:vertical-rl;font-size:11px;letter-spacing:.32em;color:var(--muted);
+  opacity:.55;white-space:nowrap;
+}
+.acc__col:hover .acc__empty{opacity:0;}
+
+/* =====================================================================
+   02 · AI —— 影院（全站唯一深色区块）
+   ===================================================================== */
+.cinema{
+  background:#0e0e0d;color:#e8e6e0;
+  min-height:100svh;padding:calc(54px + 2vh) 0 0;
+  position:relative;overflow:hidden;
+}
+.cinema .topbar__mark,.cinema .topbar__nav a{color:#dad8d2;}
+.cinema .topbar__script{color:#f2f0ea;}
+.cinema__head{
+  padding:0 var(--pad);display:flex;align-items:flex-end;justify-content:space-between;gap:3vw;
+}
+.cinema__idx{font-family:var(--geo);font-size:10px;letter-spacing:.34em;text-transform:uppercase;color:#7d7b75;}
+.cinema__title{margin:.3em 0 0;font-family:var(--serif);font-size:clamp(28px,4vw,58px);font-weight:400;line-height:.96;color:#f4f2ec;}
+.cinema__title em{display:block;font-style:normal;font-family:var(--sans);font-size:clamp(11px,1vw,13px);letter-spacing:.24em;margin-top:.9em;color:#9c9a94;}
+.cinema__desc{max-width:38ch;font-size:12.5px;line-height:2;color:#9c9a94;}
+.screen{
+  position:relative;margin:clamp(16px,2.6vh,30px) auto 0;width:min(1180px,92vw,calc((100svh - 356px) * 1.7778));
+  aspect-ratio:16/9;background:#000;overflow:hidden;
+  box-shadow:0 0 0 1px rgba(255,255,255,.09),0 40px 90px -50px #000;
+}
+.screen video{width:100%;height:100%;object-fit:cover;display:block;opacity:.92;}
+.screen__play{
+  position:absolute;inset:0;display:grid;place-items:center;border:0;background:rgba(8,8,7,.42);
+  cursor:pointer;transition:opacity .5s ease,background .5s ease;
+}
+.screen.is-playing .screen__play{opacity:0;pointer-events:none;}
+.screen__play span{
+  width:clamp(66px,7vw,96px);height:clamp(66px,7vw,96px);border-radius:50%;
+  border:1px solid rgba(242,240,234,.7);display:grid;place-items:center;
+  font-family:var(--geo);font-size:9px;letter-spacing:.26em;color:#f2f0ea;
+  transition:transform .5s var(--ease),background .4s;
+  text-indent:.26em;
+}
+.screen__play:hover span{transform:scale(1.07);background:rgba(242,240,234,.12);}
+.screen__tag{
+  position:absolute;left:18px;top:16px;font-family:var(--geo);font-size:9px;letter-spacing:.3em;
+  color:rgba(242,240,234,.7);text-transform:uppercase;
+}
+.seats{
+  width:min(1180px,92vw);margin:0 auto;height:clamp(60px,9vh,110px);
+  background:
+    radial-gradient(120% 100% at 50% 0%,rgba(0,0,0,0) 38%,#0b0b0a 62%),
+    repeating-linear-gradient(90deg,#141413 0 46px,#0e0e0d 46px 58px);
+  -webkit-mask-image:radial-gradient(130% 130% at 50% 0%,#000 45%,transparent 78%);
+  mask-image:radial-gradient(130% 140% at 50% 0%,#000 45%,transparent 78%);
+  border-top:1px solid rgba(255,255,255,.06);
+}
+.cinema__foot{
+  display:flex;justify-content:space-between;align-items:center;gap:20px;
+  padding:clamp(16px,2.4vh,26px) var(--pad);
+  font-family:var(--geo);font-size:9.5px;letter-spacing:.26em;text-transform:uppercase;color:#7d7b75;
+}
+.cinema__foot a{color:#e8e6e0;text-decoration:none;border-bottom:1px solid #3a3a37;padding-bottom:3px;}
+
+/* =====================================================================
+   03 · 摄影 —— 透视长廊
+   ===================================================================== */
+.hall{
+  position:relative;flex:1;margin:clamp(16px,2.4vh,28px) 0 0;overflow:hidden;
+  cursor:grab;touch-action:pan-y;overscroll-behavior-y:contain;
+  user-select:none;-webkit-user-select:none;
+}
+.hall.is-drag{cursor:grabbing;}
+.hall__track{
+  position:absolute;left:50%;top:0;height:100%;display:flex;align-items:center;gap:clamp(14px,2.2vw,34px);
+  will-change:transform;
+}
+.hall__item{
+  position:relative;flex:0 0 auto;height:min(54vh,500px);
+  will-change:transform;
+}
+.hall__item img{
+  height:100%;width:auto;max-width:none;display:block;object-fit:contain;
+  box-shadow:0 30px 56px -32px rgba(22,22,21,.5);
+  /* 关键：图片自己不吃指针，否则一拖就变成浏览器原生“拖图”，长廊卡死 */
+  pointer-events:none;-webkit-user-drag:none;user-select:none;
+}
+.hall__no{
+  position:absolute;left:0;bottom:-26px;font-family:var(--geo);font-size:9px;letter-spacing:.3em;color:var(--muted);
+}
+.hall__nav{
+  position:absolute;top:50%;transform:translateY(-50%);z-index:140;
+  width:46px;height:46px;border-radius:50%;display:grid;place-items:center;
+  border:1px solid transparent;background:rgba(22,22,21,.82);color:#f3f2ef;
+  cursor:pointer;transition:.3s;box-shadow:0 14px 30px -18px rgba(22,22,21,.6);
+}
+.hall__nav--prev{left:6px;}
+.hall__nav--next{right:6px;}
+.hall__nav i{display:block;width:8px;height:8px;border-top:1px solid currentColor;border-right:1px solid currentColor;}
+.hall__nav--prev i{transform:rotate(-135deg);margin-left:3px;}
+.hall__nav--next i{transform:rotate(45deg);margin-right:3px;}
+.hall__nav:hover{background:var(--paper);color:var(--ink);border-color:var(--line);}
+.hall__nav:disabled{opacity:.42;cursor:default;}
+.hall__nav:disabled:hover{background:rgba(22,22,21,.82);color:#f3f2ef;border-color:transparent;}
+.hall__floor{
+  position:absolute;left:0;right:0;bottom:calc(50% - min(28vh,260px));height:1px;background:var(--line);
+  opacity:.7;
+}
+.hall__end{
+  flex:0 0 auto;display:grid;place-items:center;height:min(56vh,520px);padding:0 6vw;
+  font-family:var(--geo);font-size:11px;letter-spacing:.4em;text-transform:uppercase;color:var(--muted);
+  border-left:1px solid var(--line);margin-left:3vw;
+}
+
+
+/* =====================================================================
+   04 · 短视频 —— 抖音手机
+   ===================================================================== */
+.vb{flex:1;display:grid;grid-template-columns:minmax(260px,.9fr) 1.1fr;gap:clamp(24px,4vw,64px);
+  align-items:center;margin:clamp(12px,2vh,22px) 0;}
+.vb__left{display:flex;flex-direction:column;gap:clamp(12px,2vh,20px);}
+.vb__acct{border:1px solid var(--line);padding:clamp(12px,1.7vh,18px);background:rgba(255,255,255,.34);}
+.vb__name{font-family:var(--serif);font-size:clamp(22px,2.4vw,30px);margin:0 0 2px;}
+.vb__id{font-family:var(--geo);font-size:9.5px;letter-spacing:.26em;text-transform:uppercase;color:var(--muted);}
+.vb__stats{display:flex;gap:clamp(16px,2.2vw,30px);margin-top:10px;}
+.vb__stats div span{display:block;}
+.vb__stats .n{font-family:var(--serif);font-size:clamp(18px,1.7vw,22px);}
+.vb__stats .k{font-family:var(--geo);font-size:8.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);margin-top:1px;}
+.vb__data{border:1px solid var(--line);padding:clamp(11px,1.6vh,16px);background:rgba(255,255,255,.28);}
+.vb__data h3{margin:0 0 6px;font-family:var(--geo);font-size:9px;letter-spacing:.28em;text-transform:uppercase;color:var(--muted);font-weight:400;}
+.bars{display:flex;gap:2px;align-items:flex-end;height:22px;margin:2px 0 6px;}
+.bars i{flex:1;background:var(--ink);opacity:.82;transform-origin:bottom;transition:height .6s var(--ease);}
+.vb__nums{display:grid;grid-template-columns:repeat(3,1fr);gap:4px 6px;}
+.vb__nums div span{display:block;}
+.vb__nums .n{font-family:var(--serif);font-size:clamp(14px,1.34vw,17px);}
+.vb__nums .k{font-family:var(--geo);font-size:8.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);}
+.vb__right{display:flex;justify-content:center;}
+.phone{
+  --ar:.5625;
+  position:relative;display:inline-grid;height:min(52svh,430px);border-radius:34px;
+  background:#141413;padding:9px;box-shadow:0 40px 80px -46px rgba(22,22,21,.8),0 0 0 1px rgba(22,22,21,.12);
+  transition:height .4s var(--ease);
+}
+.phone__screen{
+  position:relative;height:100%;aspect-ratio:var(--ar);width:auto;border-radius:27px;overflow:hidden;background:#000;
+  transition:aspect-ratio .4s var(--ease);
+}
+.phone__screen video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;transition:opacity .5s ease;}
+.phone__screen video.is-on{opacity:1;}
+.phone__ui{
+  position:absolute;inset:0;pointer-events:none;
+  display:flex;flex-direction:column;justify-content:flex-end;padding:16px;
+  background:linear-gradient(180deg,rgba(0,0,0,.34) 0%,rgba(0,0,0,0) 26%,rgba(0,0,0,.02) 55%,rgba(0,0,0,.62) 100%);
+  color:#fff;
+}
+.phone__ui b{font-family:var(--geo);font-size:9px;letter-spacing:.24em;text-transform:uppercase;opacity:.85;font-weight:400;}
+.phone__ui p{margin:6px 0 0;font-size:12.5px;line-height:1.6;}
+/* 播放 / 声音 */
+.phone__play{
+  position:absolute;inset:0;z-index:4;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;
+  background:linear-gradient(180deg,rgba(10,10,9,.42),rgba(10,10,9,.62));color:#fff;cursor:pointer;
+  transition:opacity .45s ease,visibility .45s;
+}
+.phone__play.is-off{opacity:0;visibility:hidden;pointer-events:none;}
+.phone__playicon{
+  width:54px;height:54px;border-radius:50%;border:1px solid rgba(255,255,255,.8);position:relative;
+  transition:.35s;
+}
+.phone__playicon::after{
+  content:"";position:absolute;left:50%;top:50%;transform:translate(-40%,-50%);
+  border-left:13px solid #fff;border-top:8px solid transparent;border-bottom:8px solid transparent;
+}
+.phone__play:hover .phone__playicon{background:rgba(255,255,255,.14);transform:scale(1.06);}
+.phone__play b{font-family:var(--geo);font-size:9.5px;letter-spacing:.26em;text-transform:uppercase;font-weight:400;}
+.phone__play em{font-style:normal;font-size:10.5px;letter-spacing:.06em;opacity:.6;}
+.phone__snd{
+  position:absolute;right:10px;bottom:10px;z-index:5;width:30px;height:30px;border-radius:50%;
+  background:rgba(10,10,9,.55);border:1px solid rgba(255,255,255,.28);cursor:pointer;transition:.3s;
+}
+.phone__snd:hover{background:rgba(10,10,9,.8);border-color:rgba(255,255,255,.6);}
+.phone__snd i{
+  position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:11px;height:9px;
+  background:#fff;clip-path:polygon(0 32%,36% 32%,72% 0,72% 100%,36% 68%,0 68%);
+}
+.phone__snd i::after{
+  content:"";position:absolute;left:11px;top:-3px;width:8px;height:15px;border-right:1.5px solid #fff;border-radius:50%;
+  opacity:1;transition:.25s;
+}
+.phone__snd[aria-pressed="false"] i::after{opacity:0;}
+.phone__snd[aria-pressed="false"] i{background:rgba(255,255,255,.45);}
+.phone__dots{position:absolute;right:8px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:5px;}
+.phone__dots i{width:3px;height:14px;border-radius:2px;background:rgba(255,255,255,.35);transition:.3s;}
+.phone__dots i.is-on{background:#fff;height:22px;}
+.vb__tabs{display:flex;flex-direction:column;gap:4px;margin-top:0;}
+.vb__tab{
+  display:flex;align-items:center;gap:10px;text-align:left;border:1px solid var(--line-soft);
+  background:none;padding:7px 10px;cursor:pointer;font:inherit;color:var(--ink);
+  transition:.35s;width:100%;
+}
+.vb__tab:hover{border-color:var(--line);background:rgba(255,255,255,.5);}
+.vb__tab.is-on{border-color:var(--ink);background:rgba(255,255,255,.7);}
+.vb__tab .n{font-family:var(--serif);font-size:14px;color:var(--muted);}
+.vb__tab.is-on .n{color:var(--ink);}
+.vb__tab .t{font-size:12.5px;line-height:1.5;}
+
+/* =====================================================================
+   05 · 自我评价 —— 大屏 PPT + 鞠躬
+   ===================================================================== */
+.deck{flex:1;display:flex;flex-direction:column;justify-content:center;gap:clamp(16px,2.6vh,28px);margin:clamp(16px,2.4vh,28px) 0;}
+.deck__stage{
+  position:relative;width:min(1080px,100%,calc((100svh - 372px) * 1.7778));aspect-ratio:16/9;margin:0 auto;
+  background:linear-gradient(145deg,#fbfaf8,#eeede9);
+  border:1px solid var(--line);box-shadow:0 40px 80px -60px rgba(22,22,21,.55);
+  padding:clamp(24px,4.4%,58px);display:flex;flex-direction:column;
+  overflow:hidden;
+}
+.deck__stage::after{
+  content:"";position:absolute;right:-8%;bottom:-14%;width:52%;aspect-ratio:1;
+  border-radius:50%;background:radial-gradient(circle,rgba(22,22,21,.05),rgba(22,22,21,0) 68%);
+}
+.deck__top{display:flex;justify-content:space-between;align-items:baseline;
+  font-family:var(--geo);font-size:9px;letter-spacing:.3em;text-transform:uppercase;color:var(--muted);}
+.deck__title{font-family:var(--serif);font-weight:400;font-size:clamp(20px,2.6vw,36px);margin:.5em 0 .1em;line-height:1.1;}
+.deck__sub{font-family:var(--geo);font-size:9.5px;letter-spacing:.28em;text-transform:uppercase;color:var(--muted);}
+.deck__lines{margin-top:clamp(12px,3%,26px);display:flex;flex-direction:column;gap:clamp(8px,1.6%,16px);}
+.deck__line{
+  font-size:clamp(12px,1.06vw,15px);line-height:1.95;color:var(--ink-2);
+  opacity:0;transform:translateY(10px);transition:opacity .7s var(--ease),transform .7s var(--ease);
+  max-width:60ch;
+}
+.deck__line.is-on{opacity:1;transform:none;}
+.deck__line b{color:var(--ink);font-weight:500;}
+.deck__ctrl{display:flex;align-items:center;gap:12px;justify-content:center;}
+.deck__dots{display:flex;gap:6px;}
+.deck__dots i{width:22px;height:2px;background:var(--line);transition:.4s;}
+.deck__dots i.is-on{background:var(--ink);}
+.btn{
+  border:1px solid var(--ink);background:none;color:var(--ink);cursor:pointer;
+  font-family:var(--geo);font-size:9.5px;letter-spacing:.26em;text-transform:uppercase;
+  padding:11px 20px;transition:.35s;
+}
+.btn:hover{background:var(--ink);color:var(--paper);}
+.btn[disabled]{opacity:.3;pointer-events:none;}
+.deck__ask{
+  text-align:center;font-family:var(--serif);font-size:clamp(18px,2vw,26px);
+  opacity:0;transition:opacity .8s ease;margin-top:6px;
+}
+.deck__ask.is-on{opacity:1;}
+
+@media (max-width:920px){
+  .vb{grid-template-columns:1fr;}
+  .phone{width:min(260px,64vw);}
+  .scene__head{flex-direction:column;align-items:flex-start;gap:14px;}
+  .acc{min-height:clamp(280px,46vh,420px);}
+  .hall__item{height:min(42vh,360px);}
+}
+
+/* =====================================================================
+   03 · 摄影 —— 长廊（拱门入口与纪录片空位已移除）
+   ===================================================================== */
+.is-hidden{display:none !important;}
+
+.seats{position:relative;z-index:2;}
+
+/* 底部留白（替代原 foot 的间距） */
+.foot-gap{margin-top:auto;height:clamp(16px,2.6vh,30px);}
+.cinema__foot--mid{justify-content:center;}

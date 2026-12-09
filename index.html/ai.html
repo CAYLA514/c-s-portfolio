@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI Film · AI作品 — Cayla 作品集</title>
+<meta name="description" content="AI 影像作品 — 常馨雨 Cayla 个人作品集">
+<link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="assets/css/scene.css">
+<link rel="stylesheet" href="assets/css/character.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23f3f2ef'/%3E%3Ctext x='16' y='23' font-size='19' text-anchor='middle' fill='%23161615' font-family='Georgia,serif'%3EC%3C/text%3E%3C/svg%3E">
+<style>.page--dark{background:#0e0e0d;}.page--dark .grain{opacity:.1;mix-blend-mode:screen;}.page--dark .vignette{opacity:.25;}</style>
+</head>
+<body class="page page--dark" data-item="2" data-no-cayla>
+<div class="hand" id="hand" aria-hidden="true"><svg viewBox="0 0 56 60" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <defs>
+    <linearGradient id="skinG" x1="0" y1="0" x2="0.8" y2="1">
+      <stop offset="0" stop-color="#fdfcfa"/><stop offset="1" stop-color="#d9d6ce"/>
+    </linearGradient>
+    <filter id="hh" x="-30%" y="-30%" width="160%" height="160%" color-interpolation-filters="sRGB">
+      <feMorphology in="SourceAlpha" operator="dilate" radius="2.4" result="d2"/>
+      <feFlood flood-color="#ffffff" result="c2"/>
+      <feComposite in="c2" in2="d2" operator="in" result="o2"/>
+      <feMorphology in="SourceAlpha" operator="dilate" radius="1" result="d1"/>
+      <feFlood flood-color="#2c2c29" result="c1"/>
+      <feComposite in="c1" in2="d1" operator="in" result="o1"/>
+      <feMerge><feMergeNode in="o2"/><feMergeNode in="o1"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <g filter="url(#hh)" fill="url(#skinG)">
+    <path d="M12 8 L25 24" stroke="url(#skinG)" stroke-width="8.6" stroke-linecap="round" fill="none"/>
+    <path d="M25.6 20.8 C30.6 17 37.6 17.4 42 21.6 C46 25.4 46.8 32 44.4 37 C42 42 36.4 44.4 30.8 44 L25 42 C21.4 38 20.4 33 22.4 27.8 Z"/>
+    <path d="M24.6 37.6 L15.4 32.6" stroke="url(#skinG)" stroke-width="7.2" stroke-linecap="round" fill="none"/>
+    <path d="M34.6 43 L38.6 54" stroke="url(#skinG)" stroke-width="9.6" stroke-linecap="round" fill="none"/>
+  </g>
+  <g fill="none" stroke="#a29f97" stroke-width=".9" stroke-linecap="round">
+    <path d="M25 24 C28 26.8 31 27.8 34 26.6"/>
+    <path d="M25.6 31.6 C28 33 31 33.2 33.6 32"/>
+    <path d="M38.6 45.6 C39.8 47 40.2 48.6 40.2 50"/>
+  </g>
+</svg></div>
+<div class="grain" aria-hidden="true"></div>
+<div class="vignette" aria-hidden="true"></div>
+<header class="topbar">
+  <a class="topbar__mark" href="index.html">
+    <span class="topbar__script">Cayla</span>
+    <span class="topbar__sub">personnel portfolio</span>
+  </a>
+  <nav class="topbar__nav">
+    <a href="design.html">Design</a>
+    <a href="ai.html" class="is-current">AI</a>
+    <a href="photo.html">Photo</a>
+    <a href="video.html">Video</a>
+    <a href="review.html">About</a>
+  </nav>
+</header>
+
+<main class="cinema">
+  <div class="cinema__head">
+    <div>
+      <p class="cinema__idx">02 / AI Film</p>
+      <h1 class="cinema__title">A.I. Film<em>AI作品 · 影像实验</em></h1>
+    </div>
+    <p class="cinema__desc">从一句设定到一格画面，中间要经过几百次取舍：提示词、参考帧、运镜、配乐。这一段是全片，请把灯调暗。</p>
+  </div>
+
+  <div class="screen" id="screen">
+    <video id="film" src="assets/media/ai/ai-01.mp4" preload="metadata" playsinline></video>
+    <span class="screen__tag">Screening · 06:21 · 16:9</span>
+    <button class="screen__play" id="play" type="button" aria-label="播放 AI 短片"><span>PLAY</span></button>
+  </div>
+  <div class="seats" aria-hidden="true"></div>
+
+  <div class="cinema__foot cinema__foot--mid">
+    <span>06:21 · AI Short Film</span>
+  </div>
+  <nav class="rail rail--l" aria-label="返回首页">
+    <a class="rail__btn rail__btn--prev" href="index.html"><i aria-hidden="true"></i><span>首页</span></a>
+  </nav>
+  <nav class="rail rail--r" aria-label="下一部分">
+    <a class="rail__btn rail__btn--next" href="photo.html"><span>摄影</span><i aria-hidden="true"></i></a>
+  </nav>
+</main>
+<script src="assets/js/common.js"></script>
+<script src="assets/js/character.js"></script>
+<script>
+(function(){
+  var screen=document.getElementById('screen'),film=document.getElementById('film'),play=document.getElementById('play');
+  play.addEventListener('click',function(){
+    screen.classList.add('is-playing');
+    film.controls=true;
+    film.play();
+  });
+  film.addEventListener('ended',function(){screen.classList.remove('is-playing');film.controls=false;});
+  film.addEventListener('pause',function(){if(film.currentTime>0&&!film.ended){screen.classList.add('is-playing');}});
+})();
+</script>
+
+<script data-minimax-analytics="minimax-website-analytics-v1">(function(){
+"use strict";
+var t="eyJ2IjoxLCJraWQiOiJwcmUtY24tMjAyNjA4MTUtdjEiLCJiaXpfaWQiOiJNYXZpcyIsIm5vZGVfaWQiOiI0NzA3MjE4NzU5MTg5NDYiLCJpc3N1ZWRfYXQiOjE3OTY0NzUyNzUzMDN9.77tId56WnUEzTc-xhJnTRf_9NAWqfgN0_KzgBhVrgMA",u="https://agent.minimax.cn/minimax-cloud/api/v1/website-traffic/page-views",last="";
+function path(){
+var h=window.location.hash||"",p=h.indexOf("#!")===0?h.slice(2):h.indexOf("#/")===0?h.slice(1):(window.location.pathname||"/");
+p=p.split(/[?#]/,1)[0]||"/";
+if(p.charAt(0)!=="/")p="/"+p;
+p=p.replace(/\/+/g,"/").replace(/%([0-9a-fA-F]{2})/g,function(_,x){var c=String.fromCharCode(parseInt(x,16));return /[A-Za-z0-9._~-]/.test(c)?c:"%"+x.toUpperCase();});
+if(p.length>1)p=p.replace(/\/+$/,"");
+return p||"/";
+}
+function send(){
+var p=path();if(p===last)return;last=p;
+var b="v=1&t="+encodeURIComponent(t)+"&p="+encodeURIComponent(p),ok=false;
+try{if(navigator.sendBeacon){ok=navigator.sendBeacon(u,new Blob([b],{type:"application/x-www-form-urlencoded;charset=UTF-8"}));}}catch(e){}
+if(!ok){try{fetch(u,{method:"POST",body:b,keepalive:true,mode:"no-cors",credentials:"omit",headers:{"Content-Type":"application/x-www-form-urlencoded;charset=UTF-8"}});}catch(e){}}
+}
+["pushState","replaceState"].forEach(function(n){var f=history[n];if(!f)return;history[n]=function(){var r=f.apply(this,arguments);setTimeout(send,0);return r;};});
+window.addEventListener("popstate",send);window.addEventListener("hashchange",send);send();
+})();</script>
+</body>
+</html>

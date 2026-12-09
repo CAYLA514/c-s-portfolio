@@ -1,0 +1,372 @@
+/* =====================================================================
+   首页 · 场景（货车 / 纸盒 / 开启 / 图层）
+   ===================================================================== */
+
+.home{background:
+  radial-gradient(90% 60% at 50% 8%,rgba(255,255,255,.9) 0%,rgba(255,255,255,0) 55%),
+    linear-gradient(180deg,#f6f5f3 0%,#f1f0ed 46%,#e9e8e4 100%);
+  min-height:100svh;
+}
+
+.stage{
+  position:relative;min-height:100svh;width:100%;
+  display:flex;flex-direction:column;align-items:center;justify-content:flex-end;
+  padding:0 var(--pad) clamp(40px,7vh,90px);
+}
+
+
+/* ---------- 窗台（等快递的半个她） ---------- */
+.win{
+  position:absolute;left:clamp(0px,1.6vw,34px);bottom:0;z-index:5;
+  height:clamp(240px,48vh,470px);aspect-ratio:958/880;
+  pointer-events:none;
+  opacity:0;transform:translateY(-18px);
+  transition:opacity 1.1s var(--ease),transform 1.1s var(--ease);
+}
+.win.is-in{opacity:1;transform:none;}
+.win.is-out{opacity:0;transform:translateY(-10px) scale(.985);transform-origin:50% 100%;transition:opacity .85s var(--ease),transform .85s var(--ease);}
+.win__img{
+  position:absolute;inset:0;width:100%;height:100%;
+  object-fit:contain;object-position:bottom left;
+  opacity:0;transition:opacity .45s ease;
+  user-select:none;-webkit-user-drag:none;
+}
+.win__img.is-on{opacity:1;}
+.win__img{filter:drop-shadow(0 18px 26px rgba(22,22,21,.10));}
+/* 呼吸感的轻微起伏 */
+.win.is-in .win__img.is-on{animation:winBreath 5.2s ease-in-out infinite;}
+@keyframes winBreath{
+  0%,100%{transform:translateY(0);}
+  50%{transform:translateY(-2.5px);}
+}
+@media (max-width:900px){
+  .win{height:clamp(180px,30vh,300px);}
+}
+
+/* ---------- 公路与货车 ---------- */
+.home{--road-y:clamp(120px,26%,280px);}
+.road{
+  position:absolute;left:0;right:0;top:var(--road-y);height:44px;pointer-events:none;
+}
+.road__line{
+  position:absolute;left:0;right:0;top:22px;height:1px;background:var(--line);
+  transform:scaleX(0);transform-origin:left center;transition:transform 1.1s var(--ease-soft);
+}
+.road.is-drawn .road__line{transform:scaleX(1);}
+.road__dash{
+  position:absolute;left:0;right:0;top:22px;height:1px;
+  background:repeating-linear-gradient(90deg,var(--ink) 0 46px,transparent 46px 96px);
+  opacity:0;transition:opacity .9s ease .25s;
+}
+.road.is-drawn .road__dash{opacity:.16;}
+.road__hint{
+  position:absolute;right:var(--pad);top:0;text-align:right;
+  font-family:var(--geo);font-size:9px;letter-spacing:.34em;text-transform:uppercase;color:var(--muted);
+  opacity:0;transition:opacity .8s ease .5s;
+}
+.road.is-drawn .road__hint{opacity:.9;}
+.road.is-delivered .road__hint{opacity:0;}
+.road.is-delivered .road__dash{opacity:.07;}
+
+.truck{
+  position:absolute;left:0;
+  top:calc(var(--road-y) + 22px - clamp(88px,9.6vw,140px));
+  width:clamp(230px,25vw,360px);height:clamp(88px,9.6vw,140px);
+  transform:translate3d(-160%,0,0);opacity:0;pointer-events:none;z-index:4;
+  will-change:transform;
+}
+.truck svg{width:100%;height:100%;display:block;}
+.truck.is-on{opacity:1;}
+.truck.is-driving{animation:drive 5.1s cubic-bezier(.45,.02,.62,.98) forwards;}
+.truck__body{animation:bob 1.05s ease-in-out infinite;}
+.truck__wheel{animation:spin .55s linear infinite;transform-box:fill-box;transform-origin:center;}
+.truck__speed{opacity:0;transition:opacity .35s ease;}
+.truck.is-driving .truck__speed{opacity:.5;}
+@keyframes drive{
+  0%{transform:translate3d(-160%,0,0);}
+  10%{transform:translate3d(-70%,0,0);}
+  88%{transform:translate3d(calc(100vw + 40%),0,0);}
+  100%{transform:translate3d(calc(100vw + 170%),0,0);}
+}
+@keyframes bob{0%,100%{transform:translateY(0);}50%{transform:translateY(-2.5px);}}
+@keyframes spin{to{transform:rotate(360deg);}}
+
+.dust{
+  position:absolute;top:calc(var(--road-y) - 10px);right:6%;width:120px;height:60px;pointer-events:none;
+  opacity:0;z-index:3;
+}
+.dust span{
+  position:absolute;bottom:0;width:36px;height:36px;border-radius:50%;
+  background:radial-gradient(circle,rgba(22,22,21,.2) 0%,rgba(22,22,21,0) 70%);
+  transform:scale(.3);opacity:0;
+}
+.dust.is-puffing span{animation:puff 1.5s var(--ease-soft) forwards;}
+.dust span:nth-child(2){left:14px;animation-delay:.08s;}
+.dust span:nth-child(3){left:44px;animation-delay:.18s;width:46px;height:46px;}
+.dust span:nth-child(4){left:74px;animation-delay:.26s;}
+@keyframes puff{
+  0%{opacity:0;transform:scale(.3) translateY(0);}
+  25%{opacity:.9;}
+  100%{opacity:0;transform:scale(1.9) translateY(-22px);}
+}
+
+/* ---------- 纸盒 ---------- */
+.parcel{
+  --bw:clamp(300px,40vw,500px);
+  position:relative;width:var(--bw);height:calc(var(--bw) * .8);
+  margin-bottom:clamp(26px,4vh,48px);
+  opacity:0;transform:translateY(38px);
+  transition:opacity 1.1s var(--ease),transform 1.1s var(--ease);
+  z-index:6;
+}
+.parcel.is-in{opacity:1;transform:none;}
+.parcel__shadow{
+  position:absolute;left:6%;right:6%;bottom:-26px;height:38px;border-radius:50%;
+  background:radial-gradient(ellipse at center,rgba(22,22,21,.24) 0%,rgba(22,22,21,0) 68%);
+  opacity:0;transition:opacity 1s ease .2s;
+}
+.parcel.is-in .parcel__shadow{opacity:1;}
+
+/* 盒顶（透视面） */
+.parcel__top{position:absolute;left:0;right:0;top:0;height:30%;perspective:900px;perspective-origin:50% 100%;}
+.parcel__plane{
+  position:relative;width:100%;height:100%;
+  transform:rotateX(36deg);transform-origin:50% 100%;
+}
+.parcel__cavity{
+  position:absolute;inset:7% 5% 5%;
+  background:linear-gradient(180deg,#0f0f0e 0%,#232320 60%,#161614 100%);
+  border-radius:10px;
+  box-shadow:inset 0 14px 26px rgba(0,0,0,.85),inset 0 -3px 10px rgba(0,0,0,.6);
+}
+.parcel__cavity::after{
+  content:"";position:absolute;inset:0;border-radius:10px;
+  background:repeating-linear-gradient(90deg,rgba(255,255,255,.035) 0 1px,transparent 1px 7px);
+  mix-blend-mode:screen;
+}
+
+/* 盒盖（后缘铰接，开启时向后翻折） */
+.parcel__lid{
+  position:absolute;left:0;right:0;top:-2%;height:104%;
+  transform-origin:50% 0%;
+  transform:rotateX(0deg);
+  transition:transform 1.25s var(--ease);
+  background:linear-gradient(180deg,#eeece7 0%,#e4e2dc 100%);
+  border-radius:8px 8px 3px 3px;
+  box-shadow:0 1px 0 rgba(22,22,21,.1),0 -10px 20px rgba(22,22,21,.05);
+  overflow:hidden;
+}
+.parcel__lid::before{
+  content:"";position:absolute;inset:0;
+  background:repeating-linear-gradient(90deg,rgba(22,22,21,.045) 0 1px,transparent 1px 8px);
+}
+.parcel__lid::after{
+  content:"";position:absolute;top:0;bottom:0;left:46%;width:8%;
+  background:linear-gradient(90deg,rgba(255,255,255,.55),rgba(255,255,255,.2) 40%,rgba(22,22,21,.05));
+  border-left:1px solid rgba(22,22,21,.06);border-right:1px solid rgba(22,22,21,.06);
+}
+.parcel.is-open .parcel__lid{
+  transform:rotateX(-112deg);
+  background:linear-gradient(180deg,#e4e2dc 0%,#d6d4cd 100%);
+  box-shadow:0 12px 26px -12px rgba(22,22,21,.4);
+}
+
+/* 侧翼小盖 */
+.parcel__flap{position:absolute;top:0;height:100%;width:12%;background:linear-gradient(180deg,#e8e6e1,#dcdad4);transition:transform 1.1s var(--ease);}
+.parcel__flap--l{left:-1%;transform-origin:100% 50%;transform:rotateY(0deg);border-radius:6px 0 0 6px;}
+.parcel__flap--r{right:-1%;transform-origin:0 50%;transform:rotateY(0deg);border-radius:0 6px 6px 0;}
+.parcel.is-open .parcel__flap--l{transform:rotateY(-78deg);}
+.parcel.is-open .parcel__flap--r{transform:rotateY(78deg);}
+
+/* 盒身（正面） */
+.parcel__body{
+  position:absolute;left:0;right:0;top:30%;height:70%;
+  background:linear-gradient(180deg,#f0efeb 0%,#e7e5df 100%);
+  border-radius:4px 4px 10px 10px;
+  box-shadow:0 1px 0 rgba(255,255,255,.6) inset,0 22px 40px -28px rgba(22,22,21,.5);
+  overflow:hidden;
+}
+.parcel__body::before{
+  content:"";position:absolute;inset:0;
+  background:repeating-linear-gradient(90deg,rgba(22,22,21,.04) 0 1px,transparent 1px 9px);
+}
+.parcel__body::after{
+  content:"";position:absolute;left:0;right:0;bottom:0;height:26%;
+  background:linear-gradient(180deg,rgba(22,22,21,0),rgba(22,22,21,.07));
+}
+.parcel__edge{position:absolute;top:0;bottom:0;width:9px;background:linear-gradient(90deg,rgba(22,22,21,.13),rgba(22,22,21,0));}
+.parcel__edge--l{left:0;}
+.parcel__edge--r{right:0;transform:scaleX(-1);}
+
+.parcel__label{
+  position:absolute;left:0;right:0;top:20%;text-align:center;z-index:2;
+  padding:0 8%;
+}
+.parcel__script{
+  font-family:var(--script);font-size:clamp(30px,5.2vw,58px);line-height:1.02;
+  color:var(--ink);letter-spacing:.01em;
+  text-shadow:0 1px 0 rgba(255,255,255,.5);
+}
+.parcel__script+.parcel__script{font-size:clamp(21px,3.4vw,38px);margin-top:4px;}
+.parcel__meta{
+  position:absolute;left:0;right:0;bottom:11%;text-align:center;z-index:2;
+  font-family:var(--geo);font-size:8.5px;letter-spacing:.34em;text-transform:uppercase;color:#9b9a94;
+}
+.parcel__tag{
+  position:absolute;left:8%;bottom:9%;z-index:2;width:74px;height:44px;
+  background:#fbfaf7;border:1px solid rgba(22,22,21,.16);
+  font-family:var(--geo);font-size:6.5px;letter-spacing:.14em;color:#a3a29c;
+  padding:6px;line-height:1.7;text-transform:uppercase;
+}
+.parcel__tag i{display:block;font-style:normal;letter-spacing:.1em;}
+.parcel__tag .bars{display:flex;gap:1px;margin-top:4px;}
+.parcel__tag .bars span{flex:1;background:#c9c8c2;height:12px;}
+
+/* ---------- 五个板块 · 试穿卡（开箱后整体升到画面中心） ---------- */
+.shoprow{
+  position:absolute;left:50%;top:50%;
+  transform:translate(-50%,calc(-50% + 24vh)) scale(.94);
+  display:flex;align-items:flex-end;gap:clamp(8px,1.1vw,16px);
+  z-index:8;opacity:0;pointer-events:none;
+  transition:opacity .7s var(--ease),transform 1.15s var(--ease);
+}
+.stage.is-shop .shoprow{
+  opacity:1;transform:translate(-50%,-50%) scale(1);pointer-events:auto;
+}
+
+.pcard{
+  display:flex;flex-direction:column;
+  width:clamp(142px,12.3vw,184px);
+  background:#fbfaf7;
+  border:1px solid rgba(22,22,21,.14);
+  border-radius:3px;overflow:hidden;text-decoration:none;color:var(--ink);
+  box-shadow:0 20px 34px -26px rgba(22,22,21,.55);
+  opacity:0;transform:translateY(26px);
+  transition:opacity .6s var(--ease),transform .7s var(--ease),box-shadow .45s var(--ease);
+}
+.stage.is-shop .pcard{opacity:1;transform:none;}
+.stage.is-shop .pcard:hover{
+  transform:translateY(-8px);
+  box-shadow:0 34px 44px -28px rgba(22,22,21,.5);
+}
+.stage.is-shop .pcard:nth-child(1){transition-delay:.16s;}
+.stage.is-shop .pcard:nth-child(2){transition-delay:.26s;}
+.stage.is-shop .pcard:nth-child(3){transition-delay:.36s;}
+.stage.is-shop .pcard:nth-child(4){transition-delay:.46s;}
+.stage.is-shop .pcard:nth-child(5){transition-delay:.56s;}
+
+.pcard__art{
+  position:relative;display:grid;place-items:center;
+  aspect-ratio:4/3;
+  background:linear-gradient(180deg,#f2f1ec 0%,#e9e8e2 100%);
+  border-bottom:1px solid var(--line-soft);
+  overflow:hidden;
+}
+.pcard__art img{
+  width:58%;height:72%;object-fit:contain;
+  filter:drop-shadow(0 8px 10px rgba(22,22,21,.16));
+  transition:transform .6s var(--ease),filter .6s var(--ease);
+  pointer-events:none;
+}
+.pcard:hover .pcard__art img{
+  transform:translateY(-6px) scale(1.06);
+  filter:drop-shadow(0 20px 18px rgba(22,22,21,.3));
+}
+.pcard__no{
+  position:absolute;left:8px;top:7px;
+  font-family:var(--geo);font-size:7.5px;letter-spacing:.22em;color:var(--muted);
+}
+
+.pcard__body{display:flex;flex-direction:column;gap:5px;padding:12px 12px 13px;}
+/* 板块名称：主标题 */
+.pcard__name{
+  font-size:clamp(15px,1.32vw,19px);font-weight:500;line-height:1.24;letter-spacing:.02em;
+}
+.pcard__en{
+  font-family:var(--geo);font-size:8px;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+/* 单品名称：退到次要信息 */
+.pcard__item{
+  font-size:9.5px;line-height:1.4;color:#a3a19a;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  border-top:1px solid var(--line-soft);padding-top:6px;margin-top:2px;
+}
+.pcard__foot{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-top:7px;}
+.pcard__foot b{font-size:14px;font-weight:500;letter-spacing:-.01em;color:#b4462a;font-family:var(--sans);}
+.pcard__foot b i{font-style:normal;font-size:10px;margin-right:1px;}
+.pcard__buy{
+  font-family:var(--geo);font-size:9px;letter-spacing:.12em;
+  padding:5px 11px;border-radius:999px;
+  background:var(--ink);color:var(--paper);white-space:nowrap;
+  transition:background .4s var(--ease),color .4s var(--ease),transform .3s var(--ease);
+}
+.pcard:hover .pcard__buy{background:#b4462a;color:#fff;}
+.pcard.is-bought .pcard__buy{background:#2f7a52;color:#fff;}
+
+/* 开箱后纸盒缩到左下角当“签收包裹” */
+.stage.is-shop .parcel{
+  transform:translate(-31vw,0) scale(.3);
+  transform-origin:0 100%;
+  opacity:.85;pointer-events:none;
+}
+
+/* 首页人物略放大一点，换装看得清 */
+body.home .cayla{--ch:clamp(178px,29vh,268px);}
+
+/* 首页的换装提示挪到顶部，别压住商品卡 */
+body.home .dress-toast{bottom:auto;top:clamp(78px,10vh,104px);}
+
+/* ---------- 提示 / 跳过 / 重播 ---------- */
+.hint{
+  position:absolute;left:50%;bottom:clamp(14px,2.4vh,24px);transform:translateX(-50%);
+  font-family:var(--geo);font-size:9px;letter-spacing:.28em;text-transform:uppercase;color:var(--muted);
+  opacity:0;transition:opacity .8s ease;white-space:nowrap;
+}
+.hint.is-in{opacity:.95;}
+
+.skip{
+  position:absolute;right:var(--pad);top:calc(var(--road-y) + 62px);z-index:9;
+  font-family:var(--geo);font-size:9px;letter-spacing:.3em;text-transform:uppercase;color:var(--muted);
+  opacity:0;transition:opacity .7s ease;pointer-events:none;
+}
+.skip.is-in{opacity:.9;pointer-events:auto;}
+.skip:hover{color:var(--ink);}
+
+.replay{
+  position:absolute;right:var(--pad);bottom:clamp(84px,10.5vh,104px);z-index:9;
+  font-family:var(--geo);font-size:9px;letter-spacing:.3em;text-transform:uppercase;color:var(--muted);
+  opacity:0;transition:opacity .7s ease;pointer-events:none;
+}
+.replay.is-in{opacity:.9;pointer-events:auto;}
+.replay:hover{color:var(--ink);}
+
+@media (max-width:1200px){
+  .stage.is-shop .parcel{opacity:0;transform:translateY(24px) scale(.94);}
+}
+@media (max-width:900px){
+  .shoprow{
+    left:50%;top:36%;bottom:auto;
+    width:calc(100vw - 20px);
+    overflow-x:auto;overflow-y:hidden;
+    padding:4px 4px 12px;
+    gap:10px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;
+    justify-content:flex-start;
+    transform:translate(-50%,calc(-50% + 18vh)) scale(.96);
+  }
+  .stage.is-shop .shoprow{transform:translate(-50%,-50%) scale(1);}
+  .pcard{flex:0 0 140px;scroll-snap-align:center;}
+  /* 窄屏：气泡挪到脚下，别压住中间的板块卡 */
+  body.home .cayla__bubble{bottom:auto;top:calc(100% + 6px);}
+  body.home .cayla__tag{display:none;}
+  .hint{display:none;}
+  body.home .cayla{--ch:clamp(140px,22vh,190px);}
+}
+@media (max-width:640px){
+  .truck{top:calc(var(--road-y) + 22px - 74px);width:190px;height:74px;}
+  .road{top:var(--road-y);}
+  .dust{top:calc(var(--road-y) - 2px);}
+  .parcel__script{font-size:clamp(26px,8vw,40px);}
+  .parcel__tag{display:none;}
+  .parcel__meta{bottom:8%;font-size:7.5px;letter-spacing:.26em;}
+}

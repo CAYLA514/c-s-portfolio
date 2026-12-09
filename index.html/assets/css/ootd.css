@@ -1,0 +1,105 @@
+/* =====================================================================
+   尾页 · 一幕到底：她从左边走进来，一路走到右边消失；
+   「感谢观看 / 期待入职」被她的行进一路从左端拖出来
+   ===================================================================== */
+.fin{
+  min-height:100svh;position:relative;overflow:hidden;background:
+  radial-gradient(80% 60% at 50% 40%,#f7f6f3 0%,#f1f0ec 55%,#e9e8e3 100%);
+}
+.fin__stage{
+  position:relative;height:100svh;width:100%;overflow:hidden;
+  --walkBottom:clamp(26px,5.2vh,56px);
+}
+
+/* ---------- 页眉 ---------- */
+.fin__eyebrow{
+  position:absolute;left:var(--pad);top:calc(54px + 2vh);margin:0;z-index:6;
+  font-family:var(--geo);font-size:9.5px;letter-spacing:.34em;text-transform:uppercase;color:var(--muted);
+  transition:opacity .8s ease;
+}
+
+/* ---------- 致谢字 ---------- */
+.fin__type{
+  position:absolute;left:50%;top:38%;transform:translate(-50%,-50%);
+  width:min(920px,88vw);text-align:center;z-index:2;
+  pointer-events:none;
+}
+.tline{overflow:hidden;white-space:nowrap;line-height:1.02;}
+.tline + .tline{margin-top:.06em;}
+.tline__in{
+  display:inline-block;clip-path:inset(0 100% 0 0);
+  will-change:clip-path;
+  font-family:var(--serif);font-size:clamp(40px,7vw,104px);line-height:1.04;letter-spacing:.02em;
+}
+.tline--en .tline__in{
+  font-family:var(--geo);font-size:clamp(9px,1.02vw,12.5px);letter-spacing:.42em;
+  text-transform:uppercase;color:var(--muted);line-height:1.6;
+}
+.tline--gap{margin-top:clamp(10px,2.2vh,24px);}
+.fin__rule{
+  width:min(120px,18vw);height:1px;background:var(--line);
+  margin:clamp(14px,3vh,32px) auto 0;
+  transform:scaleX(0);transform-origin:left center;
+  transition:transform .12s linear;
+}
+
+/* ---------- 她 ---------- */
+.fin__floor{
+  position:absolute;left:0;right:0;bottom:calc(var(--walkBottom) + 3px);height:1px;z-index:1;
+  background:linear-gradient(90deg,rgba(22,22,21,0) 0%,var(--line) 22%,var(--line) 78%,rgba(22,22,21,0) 100%);
+}
+.fin__run{
+  position:absolute;left:0;bottom:var(--walkBottom);z-index:3;
+  height:min(42vh,392px);aspect-ratio:1100/1500;
+  pointer-events:none;will-change:transform;
+}
+.fin__f{
+  position:absolute;left:0;bottom:0;height:100%;width:auto;display:block;
+  transform-origin:50% 100%;
+  filter:drop-shadow(0 14px 20px rgba(22,22,21,.10));
+  transition:opacity .06s steps(1,end);
+}
+.fin__f--b{opacity:0;}
+.fin__run.is-b .fin__f--a{opacity:0;}
+.fin__run.is-b .fin__f--b{opacity:1;}
+
+.fin__cast{
+  position:absolute;left:50%;bottom:-9px;width:74%;height:15px;border-radius:50%;
+  transform:translateX(-50%);
+  background:radial-gradient(ellipse at center,rgba(22,22,21,.2) 0%,rgba(22,22,21,0) 72%);
+  filter:blur(1.5px);
+  transform:translateX(-50%) scaleX(var(--cast,1));
+}
+
+/* ---------- 底部 ---------- */
+.fin__foot{
+  position:absolute;left:0;right:0;bottom:0;z-index:6;
+  display:flex;align-items:center;justify-content:space-between;gap:20px;
+  padding:0 var(--pad) clamp(14px,2.4vh,26px);
+  font-family:var(--geo);font-size:9.5px;letter-spacing:.26em;text-transform:uppercase;color:var(--muted);
+  opacity:0;transition:opacity .9s ease;
+}
+.fin__foot.is-in{opacity:1;}
+.fin__foot a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--line);padding-bottom:3px;}
+.fin__foot a:hover{border-color:var(--ink);}
+.fin__replay{
+  border:1px solid var(--line);background:none;color:var(--ink);cursor:pointer;
+  font-family:var(--geo);font-size:9.5px;letter-spacing:.26em;text-transform:uppercase;
+  padding:10px 18px;transition:.35s;
+}
+.fin__replay:hover{background:var(--ink);color:var(--paper);border-color:var(--ink);}
+
+@media (prefers-reduced-motion: reduce){
+  .fin__run{display:none;}
+  .fin__foot{opacity:1;}
+}
+@media (max-width:920px){
+  .fin__type{width:90vw;top:40%;}
+  .fin__run{height:min(40vh,340px);}
+  .fin__foot{font-size:8.5px;letter-spacing:.16em;}
+}
+
+/* 收尾：文字一定完整，页眉退到背景 */
+.fin__type.is-done .tline__in{clip-path:none !important;}
+.fin__type.is-done .fin__rule{transform:scaleX(1) !important;}
+.fin.is-done .fin__eyebrow{opacity:.4;}

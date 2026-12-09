@@ -1,0 +1,142 @@
+/* =====================================================================
+   CAYLA · 可拖动的黑白线稿形象 + 五级试穿
+   0 打底 / 1 上衣 / 2 裙子 / 3 丝袜 / 4 鞋子 / 5 包包
+   另有行走帧与鞠躬帧（仅在穿齐整套时可用）
+   ===================================================================== */
+
+.cayla{
+  position:fixed;left:0;top:0;z-index:760;
+  pointer-events:none;opacity:0;
+  --ch:clamp(150px,26vh,250px);
+  transition:opacity .9s var(--ease);
+  will-change:transform;
+}
+.cayla.is-in{opacity:1;}
+.cayla[data-level="0"]{--ch:clamp(146px,24vh,232px);}
+
+.cayla__fig{
+  position:relative;
+  height:var(--ch);
+  width:calc(var(--ch) * .5433);
+  pointer-events:auto;
+  touch-action:none;
+  cursor:grab;
+  filter:drop-shadow(0 14px 18px rgba(22,22,21,.12));
+  transition:filter .5s ease;
+}
+.cayla.is-drag .cayla__fig{
+  cursor:grabbing;
+  filter:drop-shadow(0 26px 30px rgba(22,22,21,.2));
+}
+.cayla.is-drag{transition:none;}
+
+.cayla__img{
+  position:absolute;left:0;top:0;width:100%;height:100%;
+  object-fit:contain;opacity:0;
+  transition:opacity .32s linear;
+  user-select:none;-webkit-user-drag:none;
+  pointer-events:none;
+}
+.cayla__img.is-on{opacity:1;}
+
+.cayla__shadow{
+  position:absolute;left:26%;right:26%;bottom:-2px;height:9px;border-radius:50%;
+  background:radial-gradient(ellipse at center,rgba(22,22,21,.24) 0%,rgba(22,22,21,0) 72%);
+  pointer-events:none;
+}
+
+/* 换装光圈 */
+.cayla__pulse{
+  position:absolute;left:50%;top:38%;width:120%;height:120%;
+  transform:translate(-50%,-50%) scale(.3);
+  border:1px solid rgba(22,22,21,.28);border-radius:50%;
+  opacity:0;pointer-events:none;
+}
+.cayla.is-dressing .cayla__pulse{animation:cayla-ring .8s var(--ease) 1;}
+@keyframes cayla-ring{
+  0%{opacity:.5;transform:translate(-50%,-50%) scale(.26);}
+  100%{opacity:0;transform:translate(-50%,-50%) scale(.86);}
+}
+.cayla.is-dressing .cayla__fig{animation:cayla-pop .7s var(--ease) 1;}
+@keyframes cayla-pop{
+  0%{transform:translateY(0) scale(1);}
+  32%{transform:translateY(-7px) scale(1.03);}
+  64%{transform:translateY(0) scale(.995);}
+  100%{transform:translateY(0) scale(1);}
+}
+.cayla.is-nudge .cayla__fig{animation:cayla-wiggle .75s var(--ease) 1;}
+@keyframes cayla-wiggle{
+  0%,100%{transform:rotate(0);}
+  22%{transform:rotate(-3deg) translateY(-4px);}
+  52%{transform:rotate(2.4deg) translateY(-2px);}
+  78%{transform:rotate(-1deg);}
+}
+
+/* 行走时的上下起伏（叠在 pose 图之上） */
+.cayla.is-walking .cayla__fig{animation:cayla-bob .46s ease-in-out infinite;}
+@keyframes cayla-bob{
+  0%,100%{transform:translateY(0);}
+  50%{transform:translateY(-3px);}
+}
+
+/* 头顶气泡 */
+.cayla__bubble{
+  position:absolute;left:50%;bottom:calc(100% + 4px);
+  transform:translateX(-50%) translateY(8px);
+  padding:7px 13px;background:var(--ink);color:var(--paper);
+  font-family:var(--geo);font-size:10px;letter-spacing:.2em;white-space:nowrap;
+  opacity:0;transition:opacity .5s var(--ease),transform .5s var(--ease);
+  pointer-events:none;
+}
+.cayla__bubble::after{
+  content:"";position:absolute;left:50%;bottom:-4px;width:8px;height:8px;
+  background:var(--ink);transform:translateX(-50%) rotate(45deg);
+}
+.cayla.is-bubble .cayla__bubble{opacity:1;transform:translateX(-50%) translateY(0);}
+
+/* 脚下的小标签 */
+.cayla__tag{
+  position:absolute;left:50%;top:calc(100% + 2px);transform:translateX(-50%);
+  display:flex;flex-direction:column;align-items:center;gap:7px;
+  opacity:0;transition:opacity .6s var(--ease);
+  pointer-events:none;white-space:nowrap;
+}
+.cayla.is-in .cayla__tag,.cayla:hover .cayla__tag{opacity:1;}
+.cayla__lv{
+  font-family:var(--geo);font-size:9px;letter-spacing:.28em;text-transform:uppercase;
+  color:var(--muted);
+}
+.cayla__dots{display:flex;gap:5px;}
+.cayla__dots i{
+  width:5px;height:5px;border:1px solid rgba(22,22,21,.32);border-radius:50%;
+  transition:background .4s ease,border-color .4s ease;
+}
+.cayla__dots i.on{background:var(--ink);border-color:var(--ink);}
+
+/* 换装提示条 */
+.dress-toast{
+  position:fixed;left:50%;bottom:clamp(22px,4vh,44px);transform:translate(-50%,14px);
+  z-index:900;padding:10px 20px;background:rgba(247,246,243,.94);color:var(--ink);
+  border:1px solid var(--line);box-shadow:0 18px 30px -22px rgba(22,22,21,.5);
+  backdrop-filter:blur(4px);
+  font-family:var(--geo);font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;
+  opacity:0;pointer-events:none;transition:opacity .45s var(--ease),transform .45s var(--ease);
+}
+.dress-toast b{font-weight:500;color:var(--ink);}
+.dress-toast.is-in{opacity:1;transform:translate(-50%,0);}
+
+/* 走廊页：她固定在画面中下方，拖动=行走 */
+body[data-cayla-mode="walker"] .cayla{
+  left:50% !important;top:auto !important;bottom:clamp(40px,7vh,86px);
+  transform:translateX(-50%) !important;
+  z-index:600;
+}
+body[data-cayla-mode="walker"] .cayla__tag{top:auto;bottom:calc(100% + 6px);}
+body[data-cayla-mode="walker"] .cayla__bubble{bottom:auto;top:calc(100% + 8px);}
+body[data-cayla-mode="walker"] .cayla__fig{cursor:ew-resize;}
+
+@media (max-width:640px){
+  .cayla{--ch:clamp(120px,22vh,180px);}
+  .cayla__bubble{font-size:9px;padding:6px 10px;}
+  .cayla__tag{display:none;}
+}

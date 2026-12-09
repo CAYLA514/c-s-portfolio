@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Photo · 摄影作品 — Cayla 作品集</title>
+<meta name="description" content="摄影作品 — 常馨雨 Cayla 个人作品集">
+<link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="assets/css/scene.css">
+<link rel="stylesheet" href="assets/css/character.css">
+<style>
+.scene{padding-top:calc(52px + 2.2vh);}
+/* 这一页是给照片看的：把全站那层“纸雾”关掉，只在四周留一点暗角 */
+.vignette{background:radial-gradient(120% 94% at 50% 44%,rgba(255,255,255,0) 40%,rgba(22,22,21,.075) 100%);}
+.grain{opacity:.14;}
+</style>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23f3f2ef'/%3E%3Ctext x='16' y='23' font-size='19' text-anchor='middle' fill='%23161615' font-family='Georgia,serif'%3EC%3C/text%3E%3C/svg%3E">
+
+</head>
+<body class="page" data-item="3">
+<div class="hand" id="hand" aria-hidden="true"><svg viewBox="0 0 56 60" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <defs>
+    <linearGradient id="skinG" x1="0" y1="0" x2="0.8" y2="1">
+      <stop offset="0" stop-color="#fdfcfa"/><stop offset="1" stop-color="#d9d6ce"/>
+    </linearGradient>
+    <filter id="hh" x="-30%" y="-30%" width="160%" height="160%" color-interpolation-filters="sRGB">
+      <feMorphology in="SourceAlpha" operator="dilate" radius="2.4" result="d2"/>
+      <feFlood flood-color="#ffffff" result="c2"/>
+      <feComposite in="c2" in2="d2" operator="in" result="o2"/>
+      <feMorphology in="SourceAlpha" operator="dilate" radius="1" result="d1"/>
+      <feFlood flood-color="#2c2c29" result="c1"/>
+      <feComposite in="c1" in2="d1" operator="in" result="o1"/>
+      <feMerge><feMergeNode in="o2"/><feMergeNode in="o1"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <g filter="url(#hh)" fill="url(#skinG)">
+    <path d="M12 8 L25 24" stroke="url(#skinG)" stroke-width="8.6" stroke-linecap="round" fill="none"/>
+    <path d="M25.6 20.8 C30.6 17 37.6 17.4 42 21.6 C46 25.4 46.8 32 44.4 37 C42 42 36.4 44.4 30.8 44 L25 42 C21.4 38 20.4 33 22.4 27.8 Z"/>
+    <path d="M24.6 37.6 L15.4 32.6" stroke="url(#skinG)" stroke-width="7.2" stroke-linecap="round" fill="none"/>
+    <path d="M34.6 43 L38.6 54" stroke="url(#skinG)" stroke-width="9.6" stroke-linecap="round" fill="none"/>
+  </g>
+  <g fill="none" stroke="#a29f97" stroke-width=".9" stroke-linecap="round">
+    <path d="M25 24 C28 26.8 31 27.8 34 26.6"/>
+    <path d="M25.6 31.6 C28 33 31 33.2 33.6 32"/>
+    <path d="M38.6 45.6 C39.8 47 40.2 48.6 40.2 50"/>
+  </g>
+</svg></div>
+<div class="grain" aria-hidden="true"></div>
+<div class="vignette" aria-hidden="true"></div>
+<header class="topbar">
+  <a class="topbar__mark" href="index.html">
+    <span class="topbar__script">Cayla</span>
+    <span class="topbar__sub">personnel portfolio</span>
+  </a>
+  <nav class="topbar__nav">
+    <a href="design.html">Design</a>
+    <a href="ai.html">AI</a>
+    <a href="photo.html" class="is-current">Photo</a>
+    <a href="video.html">Video</a>
+    <a href="review.html">About</a>
+  </nav>
+</header>
+<main class="scene" id="scene">
+
+  <div class="scene__head">
+    <div>
+      <p class="scene__idx">03 / Photo</p>
+      <h1 class="scene__title">Photo<em>摄影作品</em></h1>
+    </div>
+    <p class="scene__lede">十二张照片挂在一条长廊上。横向拖动、滚轮或方向键都能推进，一张一张看过去；点开可以看大图。</p>
+  </div>
+
+  <!-- ============ 摄影长廊 ============ -->
+  <div class="hall" id="hall">
+    <div class="hall__track" id="track">
+      <figure class="hall__item" data-i="01">
+        <img src="assets/media/photo/photo-01.webp" alt="摄影作品 01" loading="lazy" width="1800" height="1200" draggable="false">
+        <figcaption class="hall__no">PHOTO 01</figcaption>
+      </figure>
+      <figure class="hall__item" data-i="02">
+        <img src="assets/media/photo/photo-02.webp" alt="摄影作品 02" loading="lazy" width="1800" height="1200" draggable="false">
+        <figcaption class="hall__no">PHOTO 02</figcaption>
+      </figure>
+      <figure class="hall__item" data-i="03">
+        <img src="assets/media/photo/photo-03.webp" alt="摄影作品 03" loading="lazy" width="1800" height="1200" draggable="false">
+        <figcaption class="hall__no">PHOTO 03</figcaption>
+      </figure>
+      <figure class="hall__item" data-i="04">
+        <img src="assets/media/photo/photo-04.webp" alt="摄影作品 04" loading="lazy" width="1800" height="1200" draggable="false">
+        <figcaption class="hall__no">PHOTO 04</figcaption>
+      </figure>
+      <figure class="hall__item" data-i="05">
+        <img src="assets/media/photo/photo-05.webp" alt="摄影作品 05" loading="lazy" width="1800" height="1200" draggable="false">
+        <figcaption class="hall__no">PHOTO 05</figcaption>
+      </figure>
+      <figure class="hall__item" data-i="06">
+        <img src="assets/media/photo/photo-06.webp" alt="摄影作品 06" loading="lazy" width="1800" height="1200" draggable="false">
+        <figcaption class="hall__no">PHOTO 06</figcaption>
+      </figure>
+      <figure class="hall__item" data-i="07">
+        <img src="assets/media/photo/photo-07.webp" alt="摄影作品 07" loading="lazy" width="1200" height="1800" draggable="false">
+        <figcaption class="hall__no">PHOTO 07</figcaption>
+      </figure>
+      <figure class="hall__item" data-i="08">
+        <img src="assets/media/photo/photo-08.webp" alt="摄影作品 08" loading="lazy" width="1193" height="1800" draggable="false">
+        <figcaption class="hall__no">PHOTO 08</figcaption>
+      </figure>
+      <figure class="hall__item" data-i="09">
+        <img src="assets/media/photo/photo-09.webp" alt="摄影作品 09" loading="lazy" width="1230" height="1644" draggable="false">
+        <figcaption class="hall__no">PHOTO 09</figcaption>
+      </figure>
+      <figure class="hall__item" data-i="10">
+        <img src="assets/media/photo/photo-10.webp" alt="摄影作品 10" loading="lazy" width="1200" height="1800" draggable="false">
+        <figcaption class="hall__no">PHOTO 10</figcaption>
+      </figure>
+      <figure class="hall__item" data-i="11">
+        <img src="assets/media/photo/photo-11.webp" alt="摄影作品 11" loading="lazy" width="1440" height="1080" draggable="false">
+        <figcaption class="hall__no">PHOTO 11</figcaption>
+      </figure>
+      <figure class="hall__item" data-i="12">
+        <img src="assets/media/photo/photo-12.webp" alt="摄影作品 12" loading="lazy" width="1620" height="1080" draggable="false">
+        <figcaption class="hall__no">PHOTO 12</figcaption>
+      </figure>
+      <div class="hall__end">End of Wall · 尽头</div>
+    </div>
+    <button class="hall__nav hall__nav--prev" id="hallPrev" type="button" aria-label="上一张"><i aria-hidden="true"></i></button>
+    <button class="hall__nav hall__nav--next" id="hallNext" type="button" aria-label="下一张"><i aria-hidden="true"></i></button>
+    <span class="hall__floor" aria-hidden="true"></span>
+  </div>
+
+  <p class="scene__hint"><i></i>Drag · 拖动 / 滚轮 / ← → · 点击看大图</p>
+
+  <div class="foot-gap" aria-hidden="true"></div>
+  <nav class="rail rail--l" aria-label="返回首页">
+    <a class="rail__btn rail__btn--prev" href="index.html"><i aria-hidden="true"></i><span>首页</span></a>
+  </nav>
+  <nav class="rail rail--r" aria-label="下一部分">
+    <a class="rail__btn rail__btn--next" href="video.html"><span>短视频</span><i aria-hidden="true"></i></a>
+  </nav>
+</main>
+
+<div class="lb" id="lb" aria-hidden="true">
+  <div class="lb__inner"><img id="lbImg" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt=""><span class="lb__cap" id="lbCap"></span></div>
+  <button class="lb__nav lb__nav--prev" id="lbPrev" type="button" aria-label="上一张"><i aria-hidden="true"></i></button>
+  <button class="lb__nav lb__nav--next" id="lbNext" type="button" aria-label="下一张"><i aria-hidden="true"></i></button>
+  <button class="lb__x" id="lbX" type="button" aria-label="关闭大图">关闭 <b>Close</b> <span aria-hidden="true">✕</span></button>
+</div>
+<script src="assets/js/common.js"></script>
+<script src="assets/js/character.js"></script>
+<script>
+(function(){
+  var hall=document.getElementById('hall'),track=document.getElementById('track'),
+      prev=document.getElementById('hallPrev'),next=document.getElementById('hallNext'),
+      items=[].slice.call(document.querySelectorAll('.hall__item')),
+      lb=document.getElementById('lb'),lbImg=document.getElementById('lbImg'),lbCap=document.getElementById('lbCap');
+
+  var x=0,min=0,max=0,step=700,half=1,geo=[],ready=false,placed=false;
+  var drag=false,pid=null,sx=0,ox=0,moved=0;
+
+  function clamp(v){return Math.max(min,Math.min(max,v));}
+
+  /* 量位置：图片没加载完宽度会是 0，这时直接放弃，等 onload 再量一次 */
+  function measure(){
+    var w=hall.clientWidth; if(!w) return false;
+    half=w/2||1;
+    var g=[],i,it,iw;
+    for(i=0;i<items.length;i++){
+      it=items[i]; iw=it.offsetWidth;
+      if(!iw) return false;
+      g.push({l:it.offsetLeft,c:it.offsetLeft+iw/2,w:iw,s:1,o:1});
+    }
+    if(!g.length) return false;
+    geo=g;
+    var first=geo[0],last=geo[geo.length-1];
+    step=first.w+34;
+    max=-first.w/2;                     // 第一张居中
+    min=-(last.l+last.w+56-half);       // 最后一张离右边缘 56px
+    if(min>max) min=max;
+    x=clamp(x);
+    ready=true;
+    return true;
+  }
+
+  function paint(){
+    if(!ready) return;
+    track.style.transform='translate3d('+x.toFixed(1)+'px,0,0)';
+    for(var i=0;i<geo.length;i++){
+      var g=geo[i],d=(g.c+x)/half;
+      if(d<-1.7)d=-1.7;else if(d>1.7)d=1.7;
+      var ad=d<0?-d:d; if(ad>1)ad=1;
+      var sc=Math.round((1-ad*0.14)*1000)/1000;
+      var op=Math.round((0.9+0.1*(1-ad))*100)/100;
+      if(sc!==g.s||op!==g.o){
+        g.s=sc;g.o=op;
+        items[i].style.transform='scale('+sc+')';
+        items[i].style.opacity=op;
+      }
+    }
+    prev.disabled=x>=max-1;
+    next.disabled=x<=min+1;
+  }
+
+  function ensure(){
+    if(!measure()) return false;
+    if(!placed){ placed=true; x=max; }
+    paint();
+    return true;
+  }
+
+  function set(v){
+    if(!ready) ensure();
+    x=clamp(v);
+    paint();
+  }
+
+  /* ---------- 拖动 ---------- */
+  hall.addEventListener('pointerdown',function(e){
+    if(e.target.closest&&e.target.closest('.hall__nav')) return;
+    if(e.pointerType==='mouse'&&e.button!==0) return;
+    drag=true; pid=e.pointerId; sx=e.clientX; ox=x; moved=0;
+    hall.classList.add('is-drag');
+  });
+  window.addEventListener('pointermove',function(e){
+    if(!drag||e.pointerId!==pid) return;
+    var dx=e.clientX-sx;
+    moved=Math.max(moved,Math.abs(dx));
+    set(ox+dx*1.05);
+  });
+  function drop(e){
+    if(!drag) return;
+    if(e&&e.pointerId!==pid) return;
+    drag=false; pid=null; hall.classList.remove('is-drag');
+  }
+  window.addEventListener('pointerup',drop);
+  window.addEventListener('pointercancel',drop);
+  hall.addEventListener('dragstart',function(e){e.preventDefault();});
+
+  /* ---------- 滚轮：只有长廊还能走的时候才拦截，页面永远能正常上下滚 ---------- */
+  window.addEventListener('wheel',function(e){
+    if(lb.classList.contains('is-on')) return;
+    if(e.target.closest&&e.target.closest('a,button,input,textarea')) return;
+    var d=e.deltaY+e.deltaX;
+    if(e.deltaMode===1) d*=18;
+    if(!d) return;
+    if(!ready) ensure();
+    if(!ready) return;
+    if(d>0&&x<=min+1) return;   // 到底了 → 交还页面
+    if(d<0&&x>=max-1) return;   // 到头了 → 交还页面
+    e.preventDefault();
+    set(x-d*1.15);
+  },{passive:false});
+
+  /* ---------- 键盘 / 按钮 ---------- */
+  window.addEventListener('keydown',function(e){
+    if(lb.classList.contains('is-on')) return;
+    if(e.target&&/^(INPUT|TEXTAREA)$/.test(e.target.tagName)) return;
+    if(e.key==='ArrowRight'){ set(x-step); }
+    if(e.key==='ArrowLeft'){ set(x+step); }
+  });
+  prev.addEventListener('click',function(){ set(x+step); });
+  next.addEventListener('click',function(){ set(x-step); });
+
+  /* ---------- 量尺寸的时机：加载完、窗口变化、轨道变化 ---------- */
+  items.forEach(function(it){
+    var img=it.querySelector('img');
+    if(!img||img.complete) return;
+    img.addEventListener('load',ensure);
+    img.addEventListener('error',ensure);
+  });
+  window.addEventListener('load',ensure);
+  window.addEventListener('resize',ensure);
+  if(window.ResizeObserver){ new ResizeObserver(function(){ ensure(); }).observe(track); }
+  ensure();
+
+  /* ---------- 灯箱 ---------- */
+  var lbI=0;
+  function lbShow(i){
+    lbI=(i+items.length)%items.length;
+    var it=items[lbI];
+    lbImg.src=it.querySelector('img').src;
+    lbCap.textContent='PHOTO '+it.getAttribute('data-i')+' · '+(lbI+1)+' / '+items.length;
+  }
+  function close(){ lb.classList.remove('is-on'); lb.setAttribute('aria-hidden','true'); }
+  items.forEach(function(it,k){
+    it.addEventListener('click',function(){ if(moved>8) return; lbShow(k); lb.classList.add('is-on'); lb.setAttribute('aria-hidden','false'); });
+  });
+  document.getElementById('lbPrev').addEventListener('click',function(e){ e.stopPropagation(); lbShow(lbI-1); });
+  document.getElementById('lbNext').addEventListener('click',function(e){ e.stopPropagation(); lbShow(lbI+1); });
+  lb.addEventListener('click',function(e){ if(e.target===lb||e.target.id==='lbX'||e.target.closest('.lb__x')) close(); });
+  document.addEventListener('keydown',function(e){
+    if(!lb.classList.contains('is-on')) return;
+    if(e.key==='Escape') close();
+    if(e.key==='ArrowRight') lbShow(lbI+1);
+    if(e.key==='ArrowLeft') lbShow(lbI-1);
+  });
+})();
+</script>
+
+<script data-minimax-analytics="minimax-website-analytics-v1">(function(){
+"use strict";
+var t="eyJ2IjoxLCJraWQiOiJwcmUtY24tMjAyNjA4MTUtdjEiLCJiaXpfaWQiOiJNYXZpcyIsIm5vZGVfaWQiOiI0NzA3MjE4NzU5MTg5NDYiLCJpc3N1ZWRfYXQiOjE3OTY0NzUyNzUzMDN9.77tId56WnUEzTc-xhJnTRf_9NAWqfgN0_KzgBhVrgMA",u="https://agent.minimax.cn/minimax-cloud/api/v1/website-traffic/page-views",last="";
+function path(){
+var h=window.location.hash||"",p=h.indexOf("#!")===0?h.slice(2):h.indexOf("#/")===0?h.slice(1):(window.location.pathname||"/");
+p=p.split(/[?#]/,1)[0]||"/";
+if(p.charAt(0)!=="/")p="/"+p;
+p=p.replace(/\/+/g,"/").replace(/%([0-9a-fA-F]{2})/g,function(_,x){var c=String.fromCharCode(parseInt(x,16));return /[A-Za-z0-9._~-]/.test(c)?c:"%"+x.toUpperCase();});
+if(p.length>1)p=p.replace(/\/+$/,"");
+return p||"/";
+}
+function send(){
+var p=path();if(p===last)return;last=p;
+var b="v=1&t="+encodeURIComponent(t)+"&p="+encodeURIComponent(p),ok=false;
+try{if(navigator.sendBeacon){ok=navigator.sendBeacon(u,new Blob([b],{type:"application/x-www-form-urlencoded;charset=UTF-8"}));}}catch(e){}
+if(!ok){try{fetch(u,{method:"POST",body:b,keepalive:true,mode:"no-cors",credentials:"omit",headers:{"Content-Type":"application/x-www-form-urlencoded;charset=UTF-8"}});}catch(e){}}
+}
+["pushState","replaceState"].forEach(function(n){var f=history[n];if(!f)return;history[n]=function(){var r=f.apply(this,arguments);setTimeout(send,0);return r;};});
+window.addEventListener("popstate",send);window.addEventListener("hashchange",send);send();
+})();</script>
+</body>
+</html>
